@@ -115,7 +115,11 @@ try {
   await creator.getByRole("button", { name: "Mark all as read" }).click();
 
   await creator.goto("/upload");
-  await creator.getByLabel("Video file", { exact: true }).setInputFiles(fixture);
+  const selectedFile = creator.getByLabel("Video file", { exact: true });
+  await expect(async () => {
+    await selectedFile.setInputFiles(fixture);
+    await expect(creator.getByText("desk.mp4", { exact: true })).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 10_000 });
   await creator.getByLabel("Title", { exact: true }).fill("Smoke test upload");
   await creator.getByLabel("Description").fill("Searchable verification clip");
   await creator.getByLabel("Category").selectOption("Travel");
