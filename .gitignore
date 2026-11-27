@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-dev/
+.streamtube/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store
+next-env.d.ts
